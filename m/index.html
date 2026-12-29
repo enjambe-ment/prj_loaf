@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>반죽이 산책 · 골목 빵집</title>
+<meta name="description" content="동네 가게에 들를 때마다 재료를 모으고, 오래 꾸준히 다닌 가게의 단골이 되는 산책 게임.">
+<meta name="theme-color" content="#FCF7EB">
+<link rel="canonical" href="https://banjuk-walk.vercel.app/">
+<link rel="alternate" href="https://banjuk-walk.vercel.app/pc/" media="(min-width: 760px)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="반죽이 산책">
+<meta property="og:title" content="반죽이 산책 · 골목 빵집">
+<meta property="og:description" content="동네 가게에 들를 때마다 재료를 모으고, 오래 꾸준히 다닌 가게의 단골이 되는 산책 게임.">
+<meta property="og:url" content="https://banjuk-walk.vercel.app/">
+<meta property="og:image" content="https://banjuk-walk.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/scenes.css">
+<link rel="stylesheet" href="../css/mobile.css">
+<script src="../js/config.js"></script>
+<script type="module" src="../js/app.js"></script>
+</head>
+<body data-layout="mobile" data-view="walk" data-scene="street">
+<div id="app">
+  <main id="mapWrap">
+    <h1 class="sr-only">반죽이 산책</h1>
+    <svg id="map" viewBox="70 -40 260 620" preserveAspectRatio="xMidYMid meet" role="group" aria-label="동네 지도. 누른 곳으로 걸어가요. 가게는 Tab으로 골라 Enter로 걸어갈 수 있어요."></svg>
+    <div id="kmap" aria-label="카카오 지도" hidden></div>
+    <div class="hud">
+      <button class="chip" id="noteBtn" aria-label="오늘의 주문 펼치기"></button>
+      <button class="chip" id="modeBtn">실제 위치로</button>
+      <button class="chip" id="menuBtn" aria-label="설정">⋯</button>
+    </div>
+    <div class="hud hud2">
+      <button class="chip" id="homeBtn">부엌으로</button>
+      <p class="chip" id="runChip" hidden></p>
+      <button class="chip" id="shopChip" hidden></button>
+    </div>
+    <p id="hint"></p>
+    <button id="enterBtn" hidden></button>
+    <button id="realEnter" disabled hidden>위치를 확인하는 중…</button>
+    <button id="runBtn" hidden></button>
+    <button id="recenter" aria-label="지도를 내 위치로 옮기기" hidden>내 위치</button>
+  </main>
+
+  <!-- 부엌 장면 (js/kitchen.js가 그려요) -->
+  <section id="kitchen" aria-label="우리 집 부엌" tabindex="-1" hidden></section>
+
+  <!-- 섬 장면 (js/island.js가 그려요) -->
+  <section id="island" aria-label="잃어버린 것들이 모이는 섬" tabindex="-1" hidden></section>
+
+  <!-- 가게 안 장면 (js/shop-scene.js) -->
+  <section id="shop" aria-labelledby="shopName" hidden>
+    <div class="s-front">
+      <div class="s-awning" aria-hidden="true"></div>
+      <h2 id="shopName"></h2>
+      <p class="s-tier"><span id="shopTier"></span><i class="bar" aria-hidden="true"><i id="tierBar"></i></i></p>
+      <div id="gotBox" aria-live="polite"></div>
+    </div>
+    <div class="s-inside">
+      <div class="tabs" role="tablist" aria-label="가게 탭">
+        <button role="tab" id="tab-bag" data-tab="bag" aria-selected="true" aria-controls="panel">재료</button>
+        <button role="tab" id="tab-make" data-tab="make" aria-selected="false" aria-controls="panel" tabindex="-1">오븐</button>
+        <button role="tab" id="tab-talk" data-tab="talk" aria-selected="false" aria-controls="panel" tabindex="-1">사장님</button>
+      </div>
+      <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-bag" tabindex="0"></div>
+    </div>
+    <button id="leaveBtn">골목으로 나가기</button>
+  </section>
+
+  <nav id="appNav" aria-label="화면 바꾸기">
+    <button data-view="walk" aria-current="page">← 돌아가기</button>
+    <button data-view="mine" aria-current="false"><i aria-hidden="true">🧡</i>내 단골</button>
+    <button data-view="find" aria-current="false"><i aria-hidden="true">🧭</i>발견</button>
+  </nav>
+
+  <a class="switch-wide" href="../?v=pc">큰 화면이네요 · PC 화면으로 보기</a>
+  <div id="page" aria-live="polite" hidden></div>
+
+  <div id="toast" role="status" aria-live="polite"><div class="e" id="tE" aria-hidden="true"></div><div><b id="tT"></b><span id="tS"></span></div></div>
+
+  <!-- 굽기 결과, 사장님 반응, 이야기, 가방·도감·설정이 나오는 창 (js/ui/card.js) -->
+  <div id="bread" role="dialog" aria-modal="true" aria-labelledby="breadTitle" hidden></div>
+
+  <div id="owner" role="dialog" aria-modal="true" aria-labelledby="ownerShop" hidden>
+    <span id="ownerShop">사장님 화면</span>
+    <b>오늘의 말 걸기 번호</b>
+    <div class="code" id="ownerCode">0000</div>
+    <p>단골 손님이 말을 걸어오면 이 번호를 알려주세요. 손님이 입력하면 사장님 쪽지가 전해져요. 번호는 매일 바뀌어요.</p>
+    <button class="btn on" id="ownerClose">닫기</button>
+  </div>
+</div>
+</body>
+</html>

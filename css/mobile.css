@@ -1,0 +1,59 @@
+/* 반죽이 산책 · 모바일 배치 (/m/). 장면 하나가 화면 전체예요 (scenes.css). 여기는 폰에만 필요한 것 */
+html,body{height:100%;height:100dvh;overflow:hidden}
+#app{max-width:480px;margin:0 auto}
+.hud{top:calc(var(--gap) + env(safe-area-inset-top))}
+.hud2{top:calc(var(--gap) + 52px + env(safe-area-inset-top))}
+.chip{padding:8px 10px}
+#toast{top:calc(60px + env(safe-area-inset-top))}
+/* 큰 탭은 내 단골 · 발견을 볼 때만 */
+#appNav{position:absolute;left:0;right:0;bottom:0;z-index:21;padding:0 6px env(safe-area-inset-bottom);height:calc(52px + env(safe-area-inset-bottom))}
+body[data-view="walk"] #appNav{display:none}
+#appNav button{font-size:15px;white-space:nowrap}
+#page{position:absolute;inset:0 0 calc(52px + env(safe-area-inset-bottom));z-index:20;padding-top:env(safe-area-inset-top)}
+.switch-wide{display:none}
+
+/* 아주 좁거나 낮은 폰 */
+@media (max-width:360px){
+  #kitchen{grid-template-columns:92px minmax(0,1fr)}
+  .k-note .order-card .o-line{font-size:18px}
+  .tile.wide h3,.tile.hero h3,.tile.empty h3{font-size:26px}
+  .tile .score{font-size:76px}
+}
+/* 낮은 화면: 물건을 조금 작게, 말풍선은 반죽이 옆에 */
+@media (max-height:720px) and (orientation:portrait){
+  #kitchen{gap:6px;grid-template-rows:auto auto auto minmax(150px,1fr) auto}
+  .k-jars h3{display:none}
+  .k-jar .jar-pic{width:36px}
+  #kitchen .k-shelf button{min-height:54px}.k-shelf .thing{width:34px;height:34px}
+  .k-table{flex-direction:row;align-items:flex-end;justify-content:center;gap:12px;padding-bottom:20px}
+  .k-table .dough-pic{flex:0 0 42%;max-height:150px;min-height:0}
+  .k-say{flex:1;align-self:center;margin-bottom:26px;padding:8px 10px}.k-say b{font-size:15px}.k-say span{font-size:12px;line-height:1.4;display:block}
+  .k-say::after{left:auto;right:-7px;bottom:22px;border-width:1.5px 1.5px 0 0}
+  #kitchen .k-door{margin-top:-6px}
+}
+/* 가로로 눕힌 폰: 부엌은 왼쪽 벽, 오른쪽에 탁자와 문 */
+@media (orientation:landscape) and (max-height:540px){
+  #app{max-width:none}
+  #kitchen{gap:6px 10px;padding:10px max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));
+    grid-template:"win note note table" auto "jars jars shelf table" minmax(0,1fr) "jars jars shelf door" auto/92px 92px minmax(0,1fr) 36%}
+  .k-jars,.k-shelf{align-self:end;margin-bottom:10px}
+  .k-jars h3{display:none}
+  #kitchen .k-jar{width:96px;padding:4px 4px 3px}.k-jar .jar-pic{width:34px}
+  #kitchen .k-shelf button{min-height:58px;font-size:11px}.k-shelf .thing{width:34px;height:34px}
+  .k-note{padding-top:8px}
+  .k-note .order-card{padding:14px 12px 8px;gap:5px}.k-note .order-card .o-line{font-size:18px}
+  .k-table{margin:-10px calc(-1 * max(12px,env(safe-area-inset-right))) 0 0;padding:38px 12px 14px}
+  .k-table .dough-pic{min-height:0}
+  .k-say{padding:7px 10px}.k-say b{font-size:16px}.k-say span{font-size:12px;line-height:1.4;display:block}
+  #kitchen .k-door{margin:-6px calc(-1 * max(12px,env(safe-area-inset-right))) 0 0;min-height:calc(52px + env(safe-area-inset-bottom));font-size:17px}
+  #enterBtn,#realEnter{left:auto;width:min(420px,60%)}
+  #island{--sky:84px}.i-head{padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:16px}.i-head h2{margin:0;font-size:18px}
+  .i-land{padding-top:4px}.i-shore{position:absolute;right:0;bottom:4px;height:auto;background:none;padding:0 12px;flex-direction:row-reverse;gap:10px}
+  .i-field{margin:0;padding:0 120px 14px 20px;justify-content:flex-start}#island .i-plant{width:88px}.i-coming{width:60px}
+  #island .i-door{min-height:calc(48px + env(safe-area-inset-bottom));font-size:16px}
+  #bread.island-scene .i-pic{width:130px}.r-art{height:46vh}.r-text h2{font-size:20px;margin:0}.r-boat{width:104px;bottom:17%}#bread.river-scene .b-card{gap:4px}
+}
+/* 폰 화면인데 넓게 열었을 때(태블릿·PC 창): PC 화면으로 가는 링크를 보여줘요 */
+@media (min-width:760px) and (min-height:541px){
+  .switch-wide{display:block;position:fixed;right:12px;bottom:12px;z-index:60;background:var(--ink);color:var(--paper);padding:12px 16px;font-size:14px;text-decoration:none}
+}

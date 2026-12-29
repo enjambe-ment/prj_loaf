@@ -1,0 +1,5 @@
+{
+  "//": "js/ 안의 파일을 Node 시험(tests/unit)에서 ES 모듈로 읽게 해요. 브라우저와 배포에는 영향이 없어요.",
+  "type": "module",
+  "private": true
+}
